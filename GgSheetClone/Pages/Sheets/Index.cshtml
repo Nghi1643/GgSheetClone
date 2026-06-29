@@ -1,0 +1,17 @@
+@page
+@model RazorPages.Pages.Sheets.IndexModel
+@{
+    ViewData["Title"] = "Sheet Grid";
+}
+
+<div class="sheet-container">
+    <div class="sheet-toolbar">
+        <input id="sheetName" type="text" placeholder="Sheet name" />
+        <button id="btnCreateSheet" class="btn btn-primary">Create Sheet</button>
+    </div>
+    <div id="sheetGrid"></div>
+</div>
+
+@section Scripts {
+    <script src="~/js/sheet.js"></script>
+}
