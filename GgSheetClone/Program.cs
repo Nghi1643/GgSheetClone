@@ -4,8 +4,9 @@ using Application.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+
 builder.Services.AddControllersWithViews();
+// Enable Razor Pages so Pages/Sheets/Index.cshtml is served
 builder.Services.AddRazorPages();
 
 // Register DapperContext and SheetRepository
@@ -22,7 +23,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(); // Tự động kích hoạt localhost:xxxx/swagger khi chạy Debug
 }
 else
 {
@@ -34,13 +35,13 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
-
 app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+// Map Razor Pages endpoints
 app.MapRazorPages();
 
 app.Run();

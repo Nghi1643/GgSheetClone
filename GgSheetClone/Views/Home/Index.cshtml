@@ -1,8 +1,84 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "GgSheetClone - Sheet";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="spreadsheet-shell">
+    <div id="spreadsheet" class="sheet-container" style="height: calc(100vh - 300px);"></div>
+
+    <div class="sheet-bottom-bar d-flex align-items-center justify-content-between px-3">
+        <div class="tabs">
+            <button class="tab active">Trang tính1</button>
+            <button class="tab">+</button>
+        </div>
+        <div class="bottom-right small">Tự động lưu - Đã lưu</div>
+    </div>
 </div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            if (!window.jspreadsheet) {
+                console.error('jspreadsheet not available from local assets');
+                document.getElementById('spreadsheet').innerText = 'Could not load local spreadsheet library from /lib/jsuites and /lib/jspreadsheet.';
+                return;
+            }
+
+            // init jspreadsheet
+            try{
+                const columns = Array.from({length:26}).map((_,i)=>({ type:'text', title: String.fromCharCode(65 + i), width:120 }));
+                const table = jspreadsheet(document.getElementById('spreadsheet'), {
+                    data: [],
+                    columns: columns,
+                    minDimensions: [26, 100],
+                    allowInsertRow: true,
+                    allowInsertColumn: true,
+                    columnResize: true,
+                    contextMenu: true,
+                    toolbar: false,
+                    defaultColWidth: 120,
+                    pagination: false,
+                    csvHeaders: true
+                });
+
+                const style = document.createElement('style');
+                style.innerHTML = `
+                    .jexcel_selection{ border:2px solid #1a73e8 !important; }
+                    .jexcel_selection .jexcel_corner{ width:8px;height:8px;background:#1a73e8;border-radius:50%;right:-6px;bottom:-6px;position:absolute; }
+                `;
+                document.head.appendChild(style);
+
+                // sync formula bar with selection
+                if(table && typeof table.getSelection === 'function'){
+                    document.getElementById('spreadsheet').addEventListener('selectionchange', function(){
+                        try{
+                            const sel = table.getSelection();
+                            if(sel && sel[0]){
+                                const r = sel[0].start[0] + 1;
+                                const c = sel[0].start[1];
+                                const value = table.getValueFromCoords ? table.getValueFromCoords(c, sel[0].start[0]) : '';
+                                document.getElementById('globalFormulaBar').value = value || '';
+                            }
+                        }catch{}
+                    });
+                }
+
+                document.getElementById('globalFormulaBar').addEventListener('keydown', function(e){
+                    if(e.key === 'Enter'){
+                        if(table && typeof table.getSelection === 'function'){
+                            const sel = table.getSelection();
+                            if(sel && sel[0]){
+                                const r = sel[0].start[0];
+                                const c = sel[0].start[1];
+                                table.setValueFromCoords(c, r, this.value);
+                            }
+                        }
+                    }
+                });
+
+            }catch(err){
+                console.error('Initialization failed', err);
+                document.getElementById('spreadsheet').innerText = 'Initialization failed.';
+            }
+        });
+    </script>
+}

@@ -6,43 +6,67 @@
     <title>@ViewData["Title"] - GgSheetClone</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/GgSheetClone.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/sheet.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/jsuites/jsuites.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/jspreadsheet/jspreadsheet.css" asp-append-version="true" />
 </head>
-<body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">GgSheetClone</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
+<body class="app-shell">
+    <header class="gs-app-header">
+        <div class="gs-title-line">
+            <div class="gs-left">
+                <div class="gs-sheet-icon">＋</div>
+                <div class="gs-doc-title">Bảng tính không có tiêu đề</div>
+                <button class="gs-icon-btn" type="button">☆</button>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - GgSheetClone - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <div class="gs-right">
+                <button class="gs-icon-btn" type="button">💬</button>
+                <button class="gs-icon-btn" type="button">📹</button>
+                <button class="gs-share-btn" type="button">🔒 Chia Sẻ</button>
+                <div class="gs-avatar">N</div>
+            </div>
         </div>
-    </footer>
+
+        <div class="gs-menu-line">
+            <a href="#">Tệp</a>
+            <a href="#">Chỉnh sửa</a>
+            <a href="#">Xem</a>
+            <a href="#">Chèn</a>
+            <a href="#">Định dạng</a>
+            <a href="#">Dữ liệu</a>
+            <a href="#">Công cụ</a>
+            <a href="#">Tiện ích</a>
+            <a href="#">Trợ giúp</a>
+        </div>
+
+        <div class="gs-toolbar-line">
+            <button class="gs-tool-btn" type="button">↶</button>
+            <button class="gs-tool-btn" type="button">↷</button>
+            <button class="gs-tool-btn" type="button">🖨</button>
+            <span class="gs-sep"></span>
+            <button class="gs-tool-btn" type="button">100%</button>
+            <span class="gs-sep"></span>
+            <button class="gs-tool-btn" type="button">B</button>
+            <button class="gs-tool-btn" type="button"><i>I</i></button>
+            <button class="gs-tool-btn" type="button"><u>U</u></button>
+            <span class="gs-sep"></span>
+            <button class="gs-tool-btn" type="button">123</button>
+            <button class="gs-tool-btn" type="button">∑</button>
+        </div>
+
+        <div class="gs-formula-line">
+            <input class="gs-name-box" value="A1" readonly />
+            <span class="gs-fx">ƒx</span>
+            <input id="globalFormulaBar" class="gs-formula-input" placeholder="Nhập công thức hoặc dữ liệu" />
+        </div>
+    </header>
+
+    <main class="container-fluid p-0">
+        @RenderBody()
+    </main>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jsuites/jsuites.js" asp-append-version="true"></script>
+    <script src="~/lib/jspreadsheet/jspreadsheet.js" asp-append-version="true"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)

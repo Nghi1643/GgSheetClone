@@ -1,0 +1,2 @@
+    "DefaultConnection": "Server=.\\SQLEXPRESS;Database=GgSheetDemo;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True;"
+"DefaultConnection": "Data Source=MSI;Initial Catalog=GgSheetDemo;Persist Security Info=True;User ID=sa;Password=123456;TrustServerCertificate=true"
